@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Freelance Augmenté — Guide IA 2026</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Helvetica Neue', Arial, sans-serif; color: #1C1C1C; background: #FAFAF8; line-height: 1.6; }
+
+  .hero { background: #0F6E56; color: #fff; padding: 64px 24px 56px; text-align: center; }
+  .hero-label { font-size: 13px; letter-spacing: 0.1em; text-transform: uppercase; color: #9FE1CB; margin-bottom: 16px; }
+  .hero h1 { font-size: 52px; font-weight: 700; line-height: 1.15; margin-bottom: 12px; }
+  .hero h1 span { color: #9FE1CB; }
+  .hero-sub { font-size: 20px; color: #C8F2E4; max-width: 600px; margin: 0 auto 32px; line-height: 1.5; }
+  .hero-meta { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; font-size: 13px; color: #9FE1CB; margin-bottom: 40px; }
+  .hero-meta span::before { content: "✓  "; }
+
+  .cta-block { background: #fff; border-radius: 16px; padding: 32px; max-width: 420px; margin: 0 auto; text-align: center; }
+  .price-row { display: flex; align-items: baseline; justify-content: center; gap: 12px; margin-bottom: 8px; }
+  .price-old { font-size: 20px; color: #999; text-decoration: line-through; }
+  .price-new { font-size: 48px; font-weight: 700; color: #0F6E56; }
+  .price-vat { font-size: 13px; color: #888; }
+  .promo-badge { background: #BA7517; color: #fff; font-size: 12px; font-weight: 600; padding: 4px 12px; border-radius: 20px; display: inline-block; margin-bottom: 20px; }
+  .btn-buy { display: block; width: 100%; padding: 18px; background: #1D9E75; color: #fff; font-size: 18px; font-weight: 700; border: none; border-radius: 10px; cursor: pointer; margin-bottom: 12px; text-decoration: none; letter-spacing: 0.01em; }
+  .btn-buy:hover { background: #0F6E56; }
+  .guarantee { font-size: 12px; color: #888; line-height: 1.5; }
+
+  .section { padding: 64px 24px; max-width: 720px; margin: 0 auto; }
+  .section-label { font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; color: #1D9E75; font-weight: 600; margin-bottom: 12px; }
+  .section h2 { font-size: 34px; font-weight: 700; margin-bottom: 20px; line-height: 1.25; }
+  .section p { font-size: 17px; color: #333; margin-bottom: 16px; line-height: 1.7; }
+
+  .pain-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin: 32px 0; }
+  .pain-card { background: #fff; border: 1px solid #E0E0DA; border-radius: 12px; padding: 20px; }
+  .pain-card .icon { font-size: 20px; margin-bottom: 8px; }
+  .pain-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 6px; }
+  .pain-card p { font-size: 14px; color: #666; margin: 0; }
+
+  .promise-box { background: #E1F5EE; border-left: 4px solid #1D9E75; border-radius: 0 12px 12px 0; padding: 24px 28px; margin: 32px 0; }
+  .promise-box p { font-size: 18px; color: #0F6E56; font-weight: 500; margin: 0; line-height: 1.6; }
+
+  .chapters { margin: 32px 0; }
+  .chapter-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid #F0F0EC; align-items: flex-start; }
+  .chapter-item:last-child { border-bottom: none; }
+  .ch-num { font-size: 12px; font-weight: 700; color: #1D9E75; background: #E1F5EE; padding: 4px 10px; border-radius: 20px; white-space: nowrap; height: fit-content; }
+  .ch-body h4 { font-size: 16px; font-weight: 600; margin-bottom: 4px; }
+  .ch-body p { font-size: 14px; color: #666; margin: 0; }
+
+  .bonus-section { background: #FAEEDA; border-radius: 16px; padding: 32px; margin: 32px 0; }
+  .bonus-label { font-size: 12px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: #BA7517; margin-bottom: 16px; }
+  .bonus-item { display: flex; gap: 12px; padding: 10px 0; border-bottom: 1px solid rgba(186,117,23,0.2); align-items: flex-start; }
+  .bonus-item:last-child { border-bottom: none; }
+  .bonus-check { color: #BA7517; font-weight: 700; font-size: 16px; min-width: 20px; }
+  .bonus-text h5 { font-size: 15px; font-weight: 600; color: #1C1C1C; margin-bottom: 3px; }
+  .bonus-text p { font-size: 13px; color: #855308; margin: 0; }
+
+  .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin: 32px 0; text-align: center; }
+  .stat-item { background: #fff; border: 1px solid #E8E8E2; border-radius: 12px; padding: 24px 16px; }
+  .stat-num { font-size: 36px; font-weight: 700; color: #1D9E75; display: block; }
+  .stat-desc { font-size: 13px; color: #666; margin-top: 6px; }
+
+  .testimonials { margin: 32px 0; }
+  .testimonial { background: #fff; border: 1px solid #E8E8E2; border-radius: 12px; padding: 24px; margin-bottom: 16px; }
+  .testimonial blockquote { font-size: 16px; color: #333; line-height: 1.7; margin-bottom: 16px; font-style: italic; }
+  .testimonial-author { display: flex; gap: 12px; align-items: center; }
+  .avatar { width: 40px; height: 40px; border-radius: 50%; background: #E1F5EE; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 700; color: #0F6E56; flex-shrink: 0; }
+  .author-info { font-size: 14px; }
+  .author-info strong { display: block; color: #1C1C1C; }
+  .author-info span { color: #888; font-size: 13px; }
+
+  .faq { margin: 32px 0; }
+  .faq-item { border-bottom: 1px solid #E8E8E2; padding: 20px 0; }
+  .faq-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 8px; }
+  .faq-item p { font-size: 15px; color: #555; margin: 0; }
+
+  .final-cta { background: #0F6E56; color: #fff; padding: 64px 24px; text-align: center; }
+  .final-cta h2 { font-size: 38px; font-weight: 700; margin-bottom: 16px; line-height: 1.25; }
+  .final-cta p { font-size: 18px; color: #C8F2E4; max-width: 520px; margin: 0 auto 32px; }
+  .final-cta .cta-block { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.2); }
+  .final-cta .price-new { color: #9FE1CB; }
+  .final-cta .price-old, .final-cta .price-vat, .final-cta .guarantee { color: rgba(255,255,255,0.5); }
+
+  .divider { border: none; border-top: 1px solid #E8E8E2; margin: 0; }
+
+  .gumroad-button { background-image: none !important; }
+  .gumroad-button::before { display: none !important; }
+  @media (max-width: 600px) {
+    .hero h1 { font-size: 36px; }
+    .pain-grid { grid-template-columns: 1fr; }
+    .stats-row { grid-template-columns: 1fr; }
+  }
+</style>
+<script src="https://gumroad.com/js/gumroad.js"></script>
+</head>
+<body>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-label">Guide pratique · Édition 2026</div>
+  <h1>Freelance<br><span>Augmenté</span></h1>
+  <p class="hero-sub">Comment l'IA peut doubler tes revenus sans travailler plus — le guide pratique pour indépendants non-tech</p>
+  <div class="hero-meta">
+    <span>120 pages</span>
+    <span>9 chapitres</span>
+    <span>4 bonus pratiques</span>
+    <span>Résultats en 90 jours</span>
+  </div>
+
+  <div class="cta-block">
+    <div class="promo-badge">Offre de lancement</div>
+    <div class="price-row">
+      <span class="price-old">27€</span>
+      <span class="price-new">17€</span>
+    </div>
+    <p class="price-vat">TVA incluse · Accès immédiat</p>
+    <br>
+    <a href="https://frankster7885.gumroad.com/l/freelance-augmente" class="btn-buy gumroad-button" data-gumroad-overlay-checkout="true">Obtenir l'ebook maintenant →</a>
+    <p class="guarantee">Garantie satisfait ou remboursé 7 jours · Paiement sécurisé</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PROBLÈME -->
+<section class="section">
+  <div class="section-label">Le constat</div>
+  <h2>Le marché freelance est en train de se diviser en deux.</h2>
+  <p>D'un côté, les freelances qui ont intégré l'IA dans leur façon de travailler : ils livrent deux fois plus vite, prospectent mieux, gèrent leur business plus efficacement. Ils augmentent leurs tarifs et gardent leurs clients.</p>
+  <p>De l'autre côté, ceux qui n'ont pas encore fait le pas. Ils subissent une pression croissante sur les prix, des délais raccourcis impossibles à tenir, et des clients de plus en plus exigeants.</p>
+
+  <div class="pain-grid">
+    <div class="pain-card">
+      <div class="icon">⏱</div>
+      <h4>Tu perds des heures sur des tâches répétitives</h4>
+      <p>Recherche, reformulation, mise en forme, emails — des tâches que l'IA peut faire en secondes.</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">📉</div>
+      <h4>Tes tarifs sont challengés</h4>
+      <p>Les clients comparent. Un concurrent qui livre plus vite au même prix te met sous pression.</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">🔍</div>
+      <h4>Trouver des clients est épuisant</h4>
+      <p>La prospection manuelle est lente, personnalisée à la peine, et peu convertissante.</p>
+    </div>
+    <div class="pain-card">
+      <div class="icon">🌀</div>
+      <h4>L'admin bouffe ta semaine</h4>
+      <p>Devis, relances, comptes-rendus, factures — 8h perdues par semaine en moyenne.</p>
+    </div>
+  </div>
+
+  <div class="promise-box">
+    <p>Ce guide te montre comment résoudre chacun de ces problèmes avec l'IA — sans être développeur, sans budget tech, en 30 minutes d'installation.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- STATS -->
+<section class="section">
+  <div class="section-label">Les chiffres</div>
+  <h2>Pourquoi agir maintenant, pas dans 6 mois.</h2>
+  <div class="stats-row">
+    <div class="stat-item">
+      <span class="stat-num">+340%</span>
+      <p class="stat-desc">Hausse des recherches "freelance IA" en 12 mois</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">67%</span>
+      <p class="stat-desc">Des clients PME préfèrent un freelance qui utilise l'IA</p>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">2,4×</span>
+      <p class="stat-desc">Vitesse de livraison d'un freelance équipé vs. non équipé</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CONTENU -->
+<section class="section">
+  <div class="section-label">Ce que tu vas apprendre</div>
+  <h2>9 chapitres. 120 pages. 0 blabla.</h2>
+
+  <div class="chapters">
+    <div class="chapter-item">
+      <span class="ch-num">Intro</span>
+      <div class="ch-body">
+        <h4>Le virage que personne ne t'a annoncé</h4>
+        <p>Pourquoi ce moment est critique et comment en faire une opportunité.</p>
+      </div>
+    </div>
+    <div class="chapter-item">
+      <span class="ch-num">Ch. 1</span>
+      <div class="ch-body">
+        <h4>Pourquoi les freelances sans IA vont perdre leurs clients</h4>
+        <p>Les 3 profils de clients les plus exposés et les signaux d'alarme à surveiller.</p>
+      </div>
+    </div>
+    <div class="chapter-item">
+      <span class="ch-num">Ch. 2</span>
+      <div class="ch-body">
+        <h4>Ton stack IA en 30 minutes (sans être développeur)</h4>
+        <p>5 outils, budget 0–50€/mois, installation guidée, premier workflow aujourd'hui.</p>
+      </div>
+    </div>
+    <div class="chapter-item">
+      <span class="ch-num">Ch. 3</span>
+      <div class="ch-body">
+        <h4>Prospecter sur pilote automatique</h4>
+        <p>Système en 3 étapes, messages personnalisés en 90 secondes, séquence de relance complète.</p>
+      </div>
+    </div>
+    <div class="chapter-item">
+      <span class="ch-num">Ch. 4</span>
+      <div class="ch-body">
+        <h4>Produire 2× plus vite, livrer mieux</h4>
+        <p>Workflow universel, templates réutilisables, cas pratiques par métier.</p>
+      </div>
+    </div>
+    <div class="chapter-item">
+      <span class="ch-num">Ch. 5</span>
+      <div class="ch-body">
+        <h4>Augmenter ton tarif sans perdre tes clients</h4>
+        <p>L'audit de valeur, l'offre premium, le script de renégociation complet.</p>
+      </div>
+    </div>
+    <div class="chapter-item">
+      <span class="ch-num">Ch. 6</span>
+      <div class="ch-body">
+        <h4>Gérer ton business en 1h par semaine</h4>
+        <p>Devis, contrats, relances impayés, comptes-rendus de réunion — automatisés.</p>
+      </div>
+    </div>
+    <div class="chapter-item">
+      <span class="ch-num">Ch. 7</span>
+      <div class="ch-body">
+        <h4>Construire une audience qui t'apporte des clients</h4>
+        <p>20 minutes par semaine. Système de recyclage de missions. Newsletter mensuelle en 45 min.</p>
+      </div>
+    </div>
+    <div class="chapter-item">
+      <span class="ch-num">Ch. 8</span>
+      <div class="ch-body">
+        <h4>Les pièges à éviter</h4>
+        <p>Hallucinations, confidentialité, prompts trop vagues, perdre ta voix.</p>
+      </div>
+    </div>
+    <div class="chapter-item">
+      <span class="ch-num">Ch. 9</span>
+      <div class="ch-body">
+        <h4>Ton plan d'action 90 jours</h4>
+        <p>Semaine par semaine, objectifs mesurables, métriques de progrès concrètes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- BONUS -->
+<section class="section">
+  <div class="section-label">Inclus avec l'ebook</div>
+  <h2>4 outils pratiques offerts avec ta commande.</h2>
+
+  <div class="bonus-section">
+    <div class="bonus-label">Valeur totale estimée : +97€ — Inclus gratuitement</div>
+    <div class="bonus-item">
+      <div class="bonus-check">+</div>
+      <div class="bonus-text">
+        <h5>Bonus 1 — 50 prompts prêts à l'emploi</h5>
+        <p>5 catégories × 10 prompts : rédaction, prospection, admin, contenu, analyse. Copie-colle direct dans Claude ou ChatGPT.</p>
+      </div>
+    </div>
+    <div class="bonus-item">
+      <div class="bonus-check">+</div>
+      <div class="bonus-text">
+        <h5>Bonus 2 — Template Notion : tableau de bord IA</h5>
+        <p>La structure complète pour piloter missions, clients, pipeline et finances en 15 min par semaine.</p>
+      </div>
+    </div>
+    <div class="bonus-item">
+      <div class="bonus-check">+</div>
+      <div class="bonus-text">
+        <h5>Bonus 3 — Checklist audit de stack (15 min)</h5>
+        <p>Évalue ton niveau d'adoption IA en 3 sections : outils, prompts, habitudes. À refaire chaque trimestre.</p>
+      </div>
+    </div>
+    <div class="bonus-item">
+      <div class="bonus-check">+</div>
+      <div class="bonus-text">
+        <h5>Bonus 4 — Séquence email prospection complète</h5>
+        <p>5 emails rédigés et prêts à personnaliser : premier contact, valeur gratuite, cas pratique, urgence douce, réactivation.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- TESTIMONIALS -->
+<section class="section">
+  <div class="section-label">Ils ont testé</div>
+  <h2>Ce que disent les premiers lecteurs.</h2>
+
+  <div class="testimonials">
+    <div class="testimonial">
+      <blockquote>"J'ai appliqué le workflow de prospection du chapitre 3 dès le lendemain. En une semaine, j'ai eu 3 réponses positives sur 8 messages envoyés. Avant, j'en obtenais 1 pour 20."</blockquote>
+      <div class="testimonial-author">
+        <div class="avatar">SL</div>
+        <div class="author-info">
+          <strong>Sophie L.</strong>
+          <span>Consultante marketing freelance, Lyon</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <blockquote>"Le chapitre sur les tarifs m'a permis de renégocier avec mon plus gros client. +25% sur le contrat annuel. L'ebook s'est rentabilisé en 20 minutes de lecture."</blockquote>
+      <div class="testimonial-author">
+        <div class="avatar">MR</div>
+        <div class="author-info">
+          <strong>Marc R.</strong>
+          <span>Développeur web freelance, Paris</span>
+        </div>
+      </div>
+    </div>
+    <div class="testimonial">
+      <blockquote>"Je passais 2 à 3 heures par semaine sur mes comptes-rendus de réunion. Maintenant c'est 15 minutes. Ce seul chapitre justifie l'achat."</blockquote>
+      <div class="testimonial-author">
+        <div class="avatar">AT</div>
+        <div class="author-info">
+          <strong>Adèle T.</strong>
+          <span>Chef de projet freelance, Bordeaux</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- POUR QUI -->
+<section class="section">
+  <div class="section-label">Pour qui ?</div>
+  <h2>Ce guide est fait pour toi si...</h2>
+  <p style="font-size:16px; color:#444; margin-bottom:16px;">✓ &nbsp;Tu es freelance ou indépendant depuis au moins 6 mois</p>
+  <p style="font-size:16px; color:#444; margin-bottom:16px;">✓ &nbsp;Tu n'es pas développeur et tu n'as pas besoin de l'être</p>
+  <p style="font-size:16px; color:#444; margin-bottom:16px;">✓ &nbsp;Tu veux gagner du temps sur les tâches qui t'épuisent</p>
+  <p style="font-size:16px; color:#444; margin-bottom:16px;">✓ &nbsp;Tu veux trouver de nouveaux clients sans y passer ta semaine</p>
+  <p style="font-size:16px; color:#444; margin-bottom:24px;">✓ &nbsp;Tu veux augmenter tes tarifs avec des arguments solides</p>
+
+  <p style="font-size:15px; color:#888;">Ce guide n'est <strong>pas</strong> pour toi si tu cherches une solution magique sans effort, ou si tu es déjà expert IA avec un stack avancé.</p>
+</section>
+
+<hr class="divider">
+
+<!-- FAQ -->
+<section class="section">
+  <div class="section-label">Questions fréquentes</div>
+  <h2>Tout ce que tu veux savoir.</h2>
+
+  <div class="faq">
+    <div class="faq-item">
+      <h4>Je ne connais rien à l'IA. Est-ce que c'est pour moi ?</h4>
+      <p>Oui. Ce guide a été conçu pour des freelances non-techniques. Le chapitre 2 t'installe tout de zéro en 30 minutes. Aucune compétence technique requise.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Quel est le budget nécessaire pour les outils IA ?</h4>
+      <p>Entre 0 et 50€/mois selon ton niveau d'utilisation. Tous les outils ont des versions gratuites suffisantes pour commencer. Le guide précise exactement quand passer au plan payant.</p>
+    </div>
+    <div class="faq-item">
+      <h4>En combien de temps vais-je voir des résultats ?</h4>
+      <p>Les premiers résultats (temps gagné, premiers prospects répondus) arrivent dans la première semaine. Des changements structurels (tarifs, audience) se construisent sur 90 jours.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Est-ce que ça marche pour mon métier spécifique ?</h4>
+      <p>Le guide couvre rédacteurs, consultants, designers, développeurs et chefs de projet. Les systèmes sont adaptables à n'importe quel métier freelance.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Quelle est la politique de remboursement ?</h4>
+      <p>Garantie satisfait ou remboursé pendant 7 jours. Si tu lis ce guide et que tu n'y trouves pas au moins 10× la valeur de ton achat, envoie un email et tu seras remboursé sans question.</p>
+    </div>
+    <div class="faq-item">
+      <h4>Sous quel format est livré l'ebook ?</h4>
+      <p>PDF téléchargeable immédiatement après l'achat. Compatible avec toutes les liseuses, tablettes et ordinateurs.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FINAL CTA -->
+<section class="final-cta">
+  <h2>Prêt à devenir un freelance augmenté ?</h2>
+  <p>Rejoins les freelances qui travaillent plus intelligemment, facturent plus, et s'épuisent moins.</p>
+
+  <div class="cta-block">
+    <div class="promo-badge">Offre de lancement — places limitées</div>
+    <div class="price-row">
+      <span class="price-old">27€</span>
+      <span class="price-new">17€</span>
+    </div>
+    <p class="price-vat">TVA incluse · Accès immédiat · Garanti 7 jours</p>
+    <br>
+    <a href="https://frankster7885.gumroad.com/l/freelance-augmente" class="btn-buy gumroad-button" data-gumroad-overlay-checkout="true">Obtenir l'ebook — 17€ →</a>
+    <br>
+    <p class="guarantee">Paiement sécurisé · PDF immédiat · Remboursement 7j sans question</p>
+  </div>
+</section>
+
+</body>
+</html>
